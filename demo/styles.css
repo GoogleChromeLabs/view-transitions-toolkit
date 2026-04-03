@@ -113,8 +113,8 @@ h1 {
 
 .h1-logo-icon {
   display: inline-block;
-  width: 20rem;
-  height: 20rem;
+  width: min(50vw, 20rem);
+  height: min(50vw, 20rem);
   vertical-align: middle;
   margin-right: 0.5rem;
   position: relative;
