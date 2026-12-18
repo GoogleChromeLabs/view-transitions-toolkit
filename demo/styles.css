@@ -145,7 +145,7 @@ html[data-theme="dark"] .h1-logo-icon {
   }
 }
 
-html[data-theme="system"] .h1-logo-icon {
+html:not([data-theme]) .h1-logo-icon {
   @media (prefers-color-scheme: light) {
     .logo-light {
       display: inline-block;
@@ -259,6 +259,13 @@ section a:focus-visible {
 [data-theme="light"] .install-box {
   background: var(--bg-color) !important;
   color: #0f172a !important;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .install-box {
+    background: var(--bg-color) !important;
+    color: #0f172a !important;
+  }
 }
 
 .copy-btn {
@@ -415,20 +422,31 @@ body > .theme-switcher {
   padding: 0.5rem;
   border-radius: 50%;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: var(--transition);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.theme-btn:hover {
+.theme-btn:hover,
+.theme-btn:focus-visible {
   color: var(--text-color);
 }
 
-.theme-btn.active {
+.theme-btn[aria-pressed="true"] {
   background: var(--accent-gradient);
   color: #fff;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@media (forced-colors: active) {
+  .theme-btn[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    border: 1px solid Highlight;
+  }
 }
 
 html[data-theme="light"] body::before {
@@ -507,6 +525,18 @@ html[data-theme="light"] body::after {
   background: rgba(255, 255, 255, 0.08) !important;
 }
 
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .shell-nav-bar {
+    background: rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .shell-nav-bar {
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+}
+
 .shell-nav-bar button {
   background: transparent;
   border: 1px solid var(--card-border);
@@ -551,6 +581,18 @@ html[data-theme="light"] body::after {
 
 [data-theme="dark"] .shell-url-bar {
   background: rgba(255, 255, 255, 0.15) !important;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .shell-url-bar {
+    background: #ffffff !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .shell-url-bar {
+    background: rgba(255, 255, 255, 0.15) !important;
+  }
 }
 
 .shell-frame {

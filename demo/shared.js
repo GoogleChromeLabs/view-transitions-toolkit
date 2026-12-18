@@ -1,34 +1,66 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Theme Switcher Logic
-  const currentTheme = localStorage.getItem("theme") || "system";
-  const buttons = document.querySelectorAll(".theme-btn");
+  // 1. Two-button tri-state Theme Switcher (no selection = system)
+  const storageKey = "theme";
+  const buttons = document.querySelectorAll(".theme-btn[data-theme-value]");
 
-  const applyTheme = (theme) => {
-    if (theme === "system") {
-      const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute(
-        "data-theme",
-        isDark ? "dark" : "light",
-      );
-    } else {
-      document.documentElement.setAttribute("data-theme", theme);
+  const parseTheme = (value) =>
+    value === "light" || value === "dark" ? value : null;
+
+  const getStoredPreference = () => {
+    try {
+      return parseTheme(localStorage.getItem(storageKey));
+    } catch {
+      return null;
     }
-    localStorage.setItem("theme", theme);
+  };
+
+  const savePreference = (value) => {
+    try {
+      if (value) {
+        localStorage.setItem(storageKey, value);
+      } else {
+        localStorage.removeItem(storageKey);
+      }
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
+  };
+
+  let currentTheme = getStoredPreference();
+
+  const applyTheme = () => {
+    if (currentTheme) {
+      document.documentElement.setAttribute("data-theme", currentTheme);
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
 
     buttons.forEach((btn) => {
-      const isActive = btn.getAttribute("data-mode") === theme;
-      btn.classList.toggle("active", isActive);
+      const isPressed = btn.getAttribute("data-theme-value") === currentTheme;
+      btn.setAttribute("aria-pressed", String(isPressed));
     });
   };
 
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const mode = btn.getAttribute("data-mode");
-      applyTheme(mode);
+      const selectedTheme = parseTheme(btn.getAttribute("data-theme-value"));
+      if (!selectedTheme) return;
+
+      currentTheme = currentTheme === selectedTheme ? null : selectedTheme;
+      savePreference(currentTheme);
+      applyTheme();
     });
   });
 
-  applyTheme(currentTheme);
+  window.addEventListener("storage", (event) => {
+    if (event.key !== storageKey && event.key !== null) return;
+    const nextTheme = event.key === null ? null : parseTheme(event.newValue);
+    if (nextTheme === currentTheme) return;
+    currentTheme = nextTheme;
+    applyTheme();
+  });
+
+  applyTheme();
 
   // 2. Iframe Navigation Bar Controls
   const iframe = document.getElementById("demo-iframe");
