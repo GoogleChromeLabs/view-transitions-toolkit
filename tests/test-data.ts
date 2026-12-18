@@ -16,21 +16,21 @@ export type SupportsMatrix = {
 };
 
 export const expectedResults: SupportsMatrix = {
-  "chromium-145": {
+  "chromium-161": {
+    sameDocument: true,
+    types: true,
+    crossDocument: true,
+    elementScoped: true,
+    activeViewTransition: true,
+  },
+  "firefox-162": {
     sameDocument: true,
     types: true,
     crossDocument: true,
     elementScoped: false,
     activeViewTransition: true,
   },
-  "firefox-146": {
-    sameDocument: true,
-    types: false,
-    crossDocument: false,
-    elementScoped: false,
-    activeViewTransition: false,
-  },
-  "webkit-26": {
+  "webkit-27": {
     sameDocument: true,
     types: true,
     crossDocument: true,
@@ -48,6 +48,13 @@ export const expectedResults: SupportsMatrix = {
     sameDocument: true,
     types: true,
     crossDocument: true,
+    elementScoped: false,
+    activeViewTransition: false,
+  },
+  "firefox-146": {
+    sameDocument: true,
+    types: false,
+    crossDocument: false,
     elementScoped: false,
     activeViewTransition: false,
   },
