@@ -10,9 +10,6 @@ test.describe("Navigation Types", () => {
   test("should apply types and style boxes during transition", async ({
     page,
   }, testInfo) => {
-    // Skip test when run inside a GitHub action
-    test.skip(!!process.env.GITHUB_RUN_ID, "Failing in GitHub Actions");
-
     // Skip test when no cross-document support or no types support
     test.skip(
       !expectedResults[testInfo.project.name]?.crossDocument,
@@ -41,8 +38,11 @@ test.describe("Navigation Types", () => {
     // Click 'Detail 1'
     await page.locator('a[href="/tests/navigation-types/detail/1"]').click();
 
-    // Wait for the navigation to complete
+    // Wait for the navigation and pagereveal event to complete
     await page.waitForURL("**/tests/navigation-types/detail/1");
+    await page.waitForFunction(
+      () => localStorage.getItem("pagerevealResult") !== null,
+    );
 
     // Read results from localStorage
     const pageswapResult = await page.evaluate(() => {
@@ -79,8 +79,11 @@ test.describe("Navigation Types", () => {
     // Click 'Home' via relative link
     await page.locator('a[href="/tests/navigation-types/"]').click();
 
-    // Wait for the navigation to complete
+    // Wait for the navigation and pagereveal event to complete
     await page.waitForURL("**/tests/navigation-types/");
+    await page.waitForFunction(
+      () => localStorage.getItem("pagerevealResult") !== null,
+    );
 
     // Read results from localStorage
     const nextPageswapResult = await page.evaluate(() => {
