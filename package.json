@@ -24,6 +24,10 @@
             "types": "./dist/playback-control.d.ts",
             "import": "./dist/playback-control.js"
         },
+        "./retargetable": {
+            "types": "./dist/retargetable.d.ts",
+            "import": "./dist/retargetable.js"
+        },
         "./misc": {
             "types": "./dist/misc.d.ts",
             "import": "./dist/misc.js"

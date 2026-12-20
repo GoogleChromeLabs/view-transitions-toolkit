@@ -1,0 +1,108 @@
+@layer view-transitions {
+	::view-transition-group(*) {
+		animation-duration: calc(250ms * var(--time-scale));
+		animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); /* outQuad */
+	}
+
+	::view-transition-old(.box),
+	::view-transition-new(.box) {
+		height: 100%;
+	}
+
+	@keyframes animate-in {
+		from {
+			opacity: 0;
+			scale: 0 1;
+			translate: 0% 50%;
+		}
+		to {
+			opacity: 1;
+			scale: 1 1;
+			translate: 0% 0%;
+		}
+	}
+
+	::view-transition-new(.box):only-child {
+		animation-name: animate-in;
+		animation-duration: calc(350ms * var(--time-scale));
+		animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); /* out(3) */
+		transform-origin: 100% 0%;
+	}
+
+	@keyframes animate-out {
+		from {
+			opacity: 1;
+			scale: 1 1;
+			translate: 0% 0%;
+		}
+		to {
+			opacity: 0;
+			scale: 0 1;
+			translate: 0% 50%;
+		}
+	}
+
+	::view-transition-old(.box):only-child {
+		animation-name: animate-out;
+		animation-duration: calc(350ms * var(--time-scale));
+		animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); /* out(3) */
+		transform-origin: 50% 50%;
+	}
+}
+
+@layer components {
+	.wrapper {
+		inline-size: min(100%, 64rem);
+		padding: clamp(1rem, 2.5vw, 1.75rem);
+		border: 1px solid var(--border-color);
+		display: flex;
+		flex-direction: row;
+		gap: clamp(0.75rem, 1.75vw, 1.25rem);
+		min-block-size: calc(clamp(8rem, 16dvw, 14rem) + clamp(2rem, 5vw, 3.5rem));
+		background: var(--surface-tile);
+	}
+
+	.box {
+		position: relative;
+		inline-size: 10dvw;
+		flex: 1 1 10dvw;
+		block-size: clamp(8rem, 16dvw, 14rem);
+		display: grid;
+		place-content: center;
+		justify-items: center;
+		gap: 0.45rem;
+		border: 1px solid light-dark(rgb(57 57 57 / 0.14), rgb(255 255 255 / 0.14));
+		view-transition-class: box;
+		transition: filter 0.18s ease, border-color 0.18s ease;
+
+		&:hover {
+			filter: brightness(0.97);
+			border-color: light-dark(rgb(57 57 57 / 0.4), rgb(255 255 255 / 0.4));
+		}
+	}
+
+	.box-label {
+		padding: 0.2rem 0.6rem;
+		background: rgb(255 255 255 / 0.88);
+		color: #393939;
+		font-size: 0.875rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+	}
+
+	.box-remove-hint {
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		padding: 0.15rem 0.5rem;
+		background: rgb(57 57 57 / 0.82);
+		color: #ffffff;
+		opacity: 0;
+		transition: opacity 0.16s ease;
+	}
+
+	.box:hover .box-remove-hint,
+	.box:focus-visible .box-remove-hint {
+		opacity: 1;
+	}
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+ Copyright 2026 Google LLC
+ SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retargetable View Transitions Demo - View Transitions Toolkit</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+        try {
+            const t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') {
+                document.documentElement.setAttribute('data-theme', t);
+            }
+        } catch {}
+    </script>
+</head>
+<body class="shell-container">
+    <div class="shell-main">
+        <div class="shell-frame">
+            <div class="shell-nav-bar">
+                <button id="nav-back" title="Back">&larr;</button>
+                <button id="nav-forward" title="Forward">&rarr;</button>
+                <button id="nav-reload" title="Reload">&#x21BB;</button>
+                <div class="shell-url-bar">
+                    <span id="nav-url">/demo</span>
+                </div>
+            </div>
+            <iframe id="demo-iframe" src="demo.html" title="Retargetable View Transitions Demo"></iframe>
+        </div>
+    </div>
+    <footer class="shell-footer mobile-only">
+        <p><code>view-transitions-toolkit</code> is a Chrome DevRel Project.<br>
+            Source Code available <a href="https://github.com/googlechromelabs/view-transitions-toolkit">on GitHub</a> – <a href="https://www.apache.org/licenses/LICENSE-2.0.txt">Apache License, Version 2.0</a></p>
+    </footer>
+    <aside class="shell-sidebar">
+        <div class="shell-header">
+            <a href="../" class="shell-back"><span>&larr;</span> Back</a>
+            <div class="theme-switcher" role="group" aria-label="Theme">
+                <button
+                    type="button"
+                    class="theme-btn"
+                    data-theme-value="light"
+                    aria-label="Light mode"
+                    aria-pressed="false"
+                    title="Light mode"
+                >
+                    <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px;height:16px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h1M3 12h1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </button>
+                <button
+                    type="button"
+                    class="theme-btn"
+                    data-theme-value="dark"
+                    aria-label="Dark mode"
+                    aria-pressed="false"
+                    title="Dark mode"
+                >
+                    <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px;height:16px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="shell-explanation">
+            <h2>Retargetable View Transitions</h2>
+            <p>Start interruptible, velocity-preserving View Transitions using accumulating Web Animations across four interactive demos: The Dot, Shuffle, Entry Animations, and Exit Animations.</p>
+            <hr>
+            <h3>The Code</h3>
+            <p>Standard View Transitions snap when interrupted because calling <code>document.startViewTransition()</code> skips the active transition to its end state before capturing the next snapshot.</p>
+            <p><code>start<wbr>Retargetable<wbr>View<wbr>Transition</code> preserves motion momentum by stacking relative deltas with <code>composite: "add"</code>—driving pure <code>transform: translate()</code> on <code>::view-transition-group()</code> and pure <code>transform: scale()</code> on <code>::view-transition-image-pair()</code>. It uses <code>CSSPseudoElement.prototype.getBoxQuads</code> when available and falls back to hidden mirror elements automatically.</p>
+            <pre><code>startRetargetableViewTransition({
+  elements: [
+    {
+      element: $box,
+      propsToMonitor: ["background-color"],
+    },
+  ],
+  animation: {
+    duration: 400,
+    easing: "cubic-bezier(0.3333, 1, 0.6667, 1)",
+  },
+  update: mutateTheDOM,
+});</code></pre>
+            <p>Try interrupting any of the four demos mid-flight, or toggle <strong>Slow down time (¼×)</strong> and <strong>Retargetable View Transition</strong> to compare side by side.</p>
+            <hr>
+            <h3>Functions Used</h3>
+            <p>This demo uses <code>start<wbr>Retargetable<wbr>View<wbr>Transition</code> from the <code>retargetable</code> entry point:</p>
+            <pre><code>import { startRetargetableViewTransition } from "view-transitions-toolkit/retargetable";
+
+startRetargetableViewTransition({
+  elements: [{ element: $box, propsToMonitor: ["background-color"] }],
+  animation: { duration: 350, easing: "cubic-bezier(0.3333, 0.6667, 0.6667, 1)" },
+  update: mutateTheDOM,
+});</code></pre>
+            <p>Read more in the <a href="https://github.com/GoogleChromeLabs/view-transitions-toolkit/blob/main/docs/retargetable.md">documentation</a>.</p>
+        </div>
+        <footer class="shell-footer desktop-only">
+            <p><code>view-transitions-toolkit</code> is a Chrome DevRel Project.<br>
+            Source Code available <a href="https://github.com/googlechromelabs/view-transitions-toolkit">on GitHub</a> – <a href="https://www.apache.org/licenses/LICENSE-2.0.txt">Apache License, Version 2.0</a></p>
+        </footer>
+    </aside>
+
+    <script src="../shared.js"></script>
+</body>
+</html>

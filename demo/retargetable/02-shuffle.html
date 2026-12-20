@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+ Copyright 2026 Google LLC
+ SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>02. Shuffle — Retargetable View Transitions</title>
+	<meta name="description" content="Shuffle flex items mid-flight using accumulating retargetable View Transitions.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap">
+	<link rel="stylesheet" href="./shared.css">
+	<link rel="stylesheet" href="./02-shuffle.css">
+	<script type="module" src="./02-shuffle.js"></script>
+</head>
+<body class="demo-page show-fake-on-debug">
+	<div class="top-bar">
+		<header class="site-header">
+			<div class="site-header-inner">
+				<a class="site-brand" href="./demo.html">Retargetable View Transitions</a>
+
+				<div class="site-nav-group">
+					<nav class="site-nav" aria-label="Primary navigation">
+						<a href="./demo.html">Overview</a>
+						<a href="./01-the-dot.html">The Dot</a>
+						<a href="./02-shuffle.html" aria-current="page">Shuffle</a>
+						<a href="./03-entry-animations.html">Entry</a>
+						<a href="./04-exit-animations.html">Exit</a>
+					</nav>
+					<span class="site-nav-divider" aria-hidden="true"></span>
+					<span class="engine-badge" id="engine-badge" aria-live="polite">
+						<span class="engine-badge-icon" aria-hidden="true">…</span>
+						<strong class="engine-badge-text">Detecting…</strong>
+					</span>
+				</div>
+			</div>
+		</header>
+
+		<div class="controls-bar">
+			<div class="controls">
+				<label>
+					<input type="checkbox" id="use-retargetable" checked> Retargetable View Transition
+				</label>
+				<label>
+					<input type="checkbox" id="slow-time"> Slow down time (¼×)
+				</label>
+				<label>
+					<input type="checkbox" id="show-debug"> Debug (fake groups)
+				</label>
+			</div>
+		</div>
+	</div>
+
+	<main class="demo-main">
+		<div class="demo-intro">
+			<h1>Shuffle</h1>
+			<p class="demo-hint">Click Shuffle several times in a row while items are still moving.</p>
+		</div>
+
+		<div class="wrapper">
+			<div class="box" id="box_a" style="view-transition-name: box_a"><span class="box-label">A</span></div>
+			<div class="box" id="box_b" style="view-transition-name: box_b"><span class="box-label">B</span></div>
+			<div class="box" id="box_c" style="view-transition-name: box_c"><span class="box-label">C</span></div>
+			<div class="box" id="box_d" style="view-transition-name: box_d"><span class="box-label">D</span></div>
+			<div class="box" id="box_e" style="view-transition-name: box_e"><span class="box-label">E</span></div>
+			<div class="box" id="box_f" style="view-transition-name: box_f"><span class="box-label">F</span></div>
+		</div>
+
+		<div class="actions">
+			<button type="button" class="action-button action-button--primary" id="shuffle">Shuffle</button>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="site-footer-bottom">
+			Retargetable View Transitions · Demo 02 — Multi-element Shuffle · Built by <a href="https://bram.us" target="_blank" rel="noopener noreferrer">Bramus</a>
+		</div>
+	</footer>
+
+	<style id="injectedcss"></style>
+</body>
+</html>

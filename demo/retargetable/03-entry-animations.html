@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+ Copyright 2026 Google LLC
+ SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>03. Entry Animations — Retargetable View Transitions</title>
+	<meta name="description" content="Retargetable entry animations where layout deltas stack seamlessly on top of in-flight entering elements.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap">
+	<link rel="stylesheet" href="./shared.css">
+	<link rel="stylesheet" href="./03-entry-animations.css">
+	<script type="module" src="./03-entry-animations.js"></script>
+</head>
+<body class="demo-page show-fake-on-debug">
+	<div class="top-bar">
+		<header class="site-header">
+			<div class="site-header-inner">
+				<a class="site-brand" href="./demo.html">Retargetable View Transitions</a>
+
+				<div class="site-nav-group">
+					<nav class="site-nav" aria-label="Primary navigation">
+						<a href="./demo.html">Overview</a>
+						<a href="./01-the-dot.html">The Dot</a>
+						<a href="./02-shuffle.html">Shuffle</a>
+						<a href="./03-entry-animations.html" aria-current="page">Entry</a>
+						<a href="./04-exit-animations.html">Exit</a>
+					</nav>
+					<span class="site-nav-divider" aria-hidden="true"></span>
+					<span class="engine-badge" id="engine-badge" aria-live="polite">
+						<span class="engine-badge-icon" aria-hidden="true">…</span>
+						<strong class="engine-badge-text">Detecting…</strong>
+					</span>
+				</div>
+			</div>
+		</header>
+
+		<div class="controls-bar">
+			<div class="controls">
+				<label>
+					<input type="checkbox" id="use-retargetable" checked> Retargetable View Transition
+				</label>
+				<label>
+					<input type="checkbox" id="slow-time"> Slow down time (¼×)
+				</label>
+				<label>
+					<input type="checkbox" id="show-debug"> Debug (fake groups)
+				</label>
+			</div>
+		</div>
+	</div>
+
+	<main class="demo-main">
+		<div class="demo-intro">
+			<h1>Entry Animations</h1>
+			<p class="demo-hint">Click Add item 3–4 times in a row (or mix Add item with Shuffle) to watch entry and layout animations stack smoothly.</p>
+		</div>
+
+		<div class="wrapper">
+			<div class="box" id="box_a" style="view-transition-name: box_a"><span class="box-label">A</span></div>
+		</div>
+
+		<div class="actions">
+			<button type="button" class="action-button action-button--primary" id="add">Add item</button>
+			<button type="button" class="action-button" id="shuffle">Shuffle</button>
+			<button type="button" class="action-button" id="reset">Reset</button>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="site-footer-bottom">
+			Retargetable View Transitions · Demo 03 — Retargetable Entry Animations · Built by <a href="https://bram.us" target="_blank" rel="noopener noreferrer">Bramus</a>
+		</div>
+	</footer>
+
+	<style id="injectedcss"></style>
+</body>
+</html>

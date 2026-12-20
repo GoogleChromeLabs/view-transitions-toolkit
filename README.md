@@ -21,6 +21,7 @@ The Toolkit consists of several modules, each providing a set of utility functio
 - **[Shim `document.activeViewTransition`](./docs/track-active-view-transition.md)**: Shim support for `document.activeViewTransition`.
 - **[Animations](./docs/animations.md)**: Utilities for extracting, measuring, and optimizing animations.
 - **[Transition Playback Control](./docs/playback-control.md)**: Pause, Resume, or Scrub the playback of a View Transition.
+- **[Retargetable View Transitions](./docs/retargetable.md)**: Start interruptible, momentum-preserving View Transitions using accumulating animations.
 - **[Automatic Page Navigation Types](./docs/navigation.md)**: Automatically inject View Transition Types based on navigation origin/destination.
 - **[Misc Utilities](./docs/misc.md)**: Other helper functions like `setTemporaryViewTransitionNames` and `extractViewTransitionName`.
 

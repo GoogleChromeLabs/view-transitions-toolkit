@@ -1,0 +1,116 @@
+@layer view-transitions {
+	::view-transition-group(*) {
+		animation-duration: calc(400ms * var(--time-scale));
+		animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); /* out(3) */
+	}
+
+	::view-transition-old(box),
+	::view-transition-new(box) {
+		height: 100%;
+	}
+
+	#box {
+		view-transition-name: box;
+	}
+}
+
+@layer components {
+	body.dot-page {
+		cursor: crosshair;
+
+		.top-bar,
+		.site-footer {
+			cursor: default;
+		}
+
+		.site-footer {
+			position: relative;
+			z-index: 10;
+		}
+	}
+
+	.dot-heading {
+		position: relative;
+		padding: 1.75rem var(--gutter) 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.35rem;
+		pointer-events: none;
+		user-select: none;
+
+		h1 {
+			margin: 0;
+			font-size: clamp(1.35rem, 1.05rem + 1.1vw, 1.85rem);
+			font-weight: 500;
+			letter-spacing: -0.01em;
+			opacity: 0.85;
+		}
+	}
+
+	.box {
+		width: 2.75rem;
+		height: auto;
+		aspect-ratio: 1;
+		background: var(--text-main);
+		border-radius: 50%;
+
+		top: 56%;
+		left: 50%;
+		position: fixed;
+		translate: -50% -50%;
+		transform-origin: center;
+	}
+
+	.box--debug {
+		display: grid;
+		place-content: center;
+		translate: none;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--text-main);
+
+		background: light-dark(rgb(247 247 247 / 0.9), rgb(38 38 38 / 0.85));
+		border: 1px solid var(--text-main);
+		z-index: -1;
+
+		&#before {
+			background: light-dark(rgb(249 247 250 / 0.85), rgb(30 29 33 / 0.8));
+			border: 1px dashed var(--border-strong);
+			color: var(--text-muted);
+		}
+	}
+
+	#dump {
+		position: fixed;
+		inset-block-end: 4.25rem;
+		inset-inline-start: var(--gutter);
+		max-block-size: min(20rem, calc(100dvh - 19rem));
+		max-inline-size: min(17rem, calc(100vw - 2 * var(--gutter)));
+		overflow: auto;
+		margin: 0;
+		padding: 0.6rem 0.8rem;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.6875rem;
+		line-height: 1.35;
+		color: var(--text-muted);
+		background: var(--surface-tile);
+		border: 1px solid var(--border-color);
+		white-space: pre-wrap;
+		pointer-events: none;
+
+		&:empty {
+			display: none;
+		}
+	}
+}
+
+@layer overrides {
+	html:not(:has(#show-debug:checked)) {
+		.box--debug,
+		#dump {
+			visibility: hidden;
+		}
+	}
+}

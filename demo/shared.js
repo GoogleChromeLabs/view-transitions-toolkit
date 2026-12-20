@@ -103,12 +103,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const path = iframe.contentWindow.location.pathname;
       let displayPath = "/demo";
 
-      // Custom Display Path extraction (handles navigation-types and falls back to /demo)
+      // Custom Display Path extraction (handles multi-page demos and falls back to /demo)
       if (path.includes("detail")) {
         const match = path.match(/detail\/(\d+)/);
         if (match) displayPath = `/detail/${match[1]}`;
       } else if (path.includes("about")) {
         displayPath = "/about";
+      } else {
+        const retargetMatch = path.match(/\/(0[1-4]-[a-z-]+)(?:\.html)?$/);
+        if (retargetMatch) displayPath = `/${retargetMatch[1]}`;
       }
 
       if (isUserNav) {

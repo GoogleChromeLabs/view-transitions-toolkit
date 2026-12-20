@@ -1,0 +1,45 @@
+@layer view-transitions {
+	::view-transition-group(*) {
+		animation-duration: calc(350ms * var(--time-scale));
+		animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); /* outQuad */
+	}
+
+	::view-transition-old(.box),
+	::view-transition-new(.box) {
+		height: 100%;
+	}
+}
+
+@layer components {
+	.wrapper {
+		inline-size: min(100%, 64rem);
+		padding: clamp(1rem, 2.5vw, 1.75rem);
+		border: 1px solid var(--border-color);
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		gap: clamp(0.75rem, 1.75vw, 1.25rem);
+		background: var(--surface-tile);
+	}
+
+	.box {
+		flex: 1 1 0;
+		min-inline-size: 3.75rem;
+		aspect-ratio: 3 / 4;
+		max-block-size: 14rem;
+		display: grid;
+		place-content: center;
+		border: 1px solid light-dark(rgb(57 57 57 / 0.14), rgb(255 255 255 / 0.14));
+		background: light-dark(#e7e2db, #2e2c29);
+		view-transition-class: box;
+	}
+
+	.box-label {
+		padding: 0.2rem 0.6rem;
+		background: rgb(255 255 255 / 0.88);
+		color: #393939;
+		font-size: 0.875rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+	}
+}

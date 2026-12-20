@@ -1,0 +1,219 @@
+@layer layout {
+	.index-shell {
+		flex: 1;
+		inline-size: 100%;
+		max-inline-size: var(--container-max);
+		margin-inline: auto;
+		padding: clamp(3rem, 6vw, 5rem) var(--gutter) clamp(3.5rem, 7vw, 5.5rem);
+		display: flex;
+		flex-direction: column;
+		gap: clamp(3.5rem, 6vw, 5.25rem);
+	}
+
+	.index-hero {
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.15rem;
+
+		h1 {
+			margin: 0;
+			font-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.75rem);
+			font-weight: 700;
+			line-height: 1.2;
+			letter-spacing: -0.015em;
+		}
+
+		.lead {
+			margin: 0;
+			max-inline-size: 62ch;
+			font-size: 1rem;
+			line-height: 1.7;
+			color: var(--text-muted);
+		}
+	}
+
+	.section-heading {
+		margin: 0 0 2rem;
+		font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
+		font-weight: 500;
+		line-height: 1.25;
+		text-align: center;
+	}
+
+	.demo-list {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: clamp(1.25rem, 2.5vw, 1.85rem);
+
+		> li {
+			display: flex;
+		}
+	}
+
+	@media (max-width: 64rem) {
+		.demo-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 34rem) {
+		.demo-list {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.demo-card {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		text-decoration: none;
+		color: inherit;
+		text-align: center;
+
+		&:hover .demo-card-visual {
+			background: light-dark(#efefef, #262626);
+		}
+
+		&:hover .demo-card-visual svg {
+			scale: 1.03;
+		}
+
+		&:hover h3 {
+			color: var(--accent-hover);
+		}
+
+		h3 {
+			margin: 1.15rem 0 0.25rem;
+			font-size: 1.125rem;
+			font-weight: 400;
+			line-height: 1.4;
+			color: var(--text-main);
+			transition: color 0.18s ease;
+		}
+
+		.demo-card-meta {
+			margin: 0 0 0.6rem;
+			font-size: 0.875rem;
+			font-weight: 500;
+			letter-spacing: 0.02em;
+			color: var(--text-muted);
+		}
+
+		p {
+			margin: 0;
+			font-size: 0.875rem;
+			line-height: 1.6;
+			color: var(--text-subtle);
+		}
+	}
+
+	.demo-card-visual {
+		aspect-ratio: 4 / 5;
+		inline-size: 100%;
+		background: var(--surface-tile);
+		display: grid;
+		place-items: center;
+		padding: 1.75rem;
+		overflow: hidden;
+		transition: background-color 0.22s ease;
+
+		svg {
+			inline-size: 100%;
+			max-inline-size: 11.5rem;
+			block-size: auto;
+			transition: scale 0.28s cubic-bezier(0.3333, 1, 0.6667, 1);
+		}
+	}
+
+	.explainer {
+		padding-block-start: clamp(2.5rem, 5vw, 4rem);
+		border-block-start: 1px solid var(--border-color);
+		display: flex;
+		flex-direction: column;
+		gap: 2.5rem;
+	}
+
+	.explainer-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 5vw, 4rem);
+	}
+
+	@media (max-width: 48rem) {
+		.explainer-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.explainer-card {
+		padding-block-start: 1.25rem;
+		border-block-start: 1px solid var(--border-color);
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+
+		h3 {
+			margin: 0;
+			font-size: 1.25rem;
+			font-weight: 500;
+			line-height: 1.35;
+		}
+
+		p {
+			margin: 0;
+			max-inline-size: 60ch;
+			font-size: 0.9375rem;
+			line-height: 1.7;
+			color: var(--text-muted);
+		}
+	}
+
+	.step-number {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		color: var(--text-subtle);
+	}
+
+	.code-callout {
+		padding: clamp(1.5rem, 3vw, 2.25rem);
+		background: var(--surface-tile);
+		border: 1px solid var(--border-color);
+
+		h3 {
+			margin: 0 0 1rem;
+			font-size: 1rem;
+			font-weight: 500;
+			letter-spacing: 0.02em;
+		}
+
+		pre {
+			margin: 0;
+			padding: 1.15rem 1.25rem;
+			background: var(--bg-color);
+			border: 1px solid var(--border-color);
+			overflow-x: auto;
+			font-size: 0.85rem;
+			line-height: 1.6;
+			color: var(--text-main);
+
+			code {
+				padding: 0;
+				border: 0;
+				background: transparent;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.demo-card-visual svg {
+			transition: none;
+		}
+
+		.demo-card:hover .demo-card-visual svg {
+			scale: none;
+		}
+	}
+}

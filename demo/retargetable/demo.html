@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!--
+ Copyright 2026 Google LLC
+ SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Retargetable View Transitions</title>
+	<meta name="description" content="Retargetable View Transitions powered by accumulating Web Animations, CSSPseudoElement.getBoxQuads(), and a fake-element fallback.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap">
+	<link rel="stylesheet" href="./shared.css">
+	<link rel="stylesheet" href="./index.css">
+	<script type="module" src="./index.js"></script>
+</head>
+<body class="index-page">
+	<div class="top-bar">
+		<header class="site-header">
+			<div class="site-header-inner">
+				<a class="site-brand" href="./demo.html">Retargetable View Transitions</a>
+
+				<div class="site-nav-group">
+					<nav class="site-nav" aria-label="Primary navigation">
+						<a href="./demo.html" aria-current="page">Overview</a>
+						<a href="./01-the-dot.html">The Dot</a>
+						<a href="./02-shuffle.html">Shuffle</a>
+						<a href="./03-entry-animations.html">Entry</a>
+						<a href="./04-exit-animations.html">Exit</a>
+					</nav>
+					<span class="site-nav-divider" aria-hidden="true"></span>
+					<span class="engine-badge" id="engine-badge" aria-live="polite">
+						<span class="engine-badge-icon" aria-hidden="true">…</span>
+						<strong class="engine-badge-text">Detecting…</strong>
+					</span>
+				</div>
+			</div>
+		</header>
+	</div>
+
+	<main class="index-shell">
+		<section class="index-hero" aria-labelledby="page-title">
+			<h1 id="page-title">Retargetable View Transitions</h1>
+			<p class="lead">
+				Standard View Transitions snap when interrupted: calling <code>startViewTransition()</code> skips the active transition to its final state before capturing the next snapshot. These four demos share <code>startRetargetableViewTransition()</code> from <code>view-transitions-toolkit/retargetable</code> to keep interruptions smooth with accumulating Web Animations.
+			</p>
+		</section>
+
+		<section aria-labelledby="demos-heading">
+			<h2 id="demos-heading" class="section-heading" hidden>Demos</h2>
+			<nav aria-label="Retargetable View Transition demos">
+				<ol class="demo-list">
+					<li>
+						<a class="demo-card" href="./01-the-dot.html">
+							<div class="demo-card-visual" aria-hidden="true">
+								<svg viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<circle cx="48" cy="156" r="18" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 3" opacity="0.45"/>
+									<path d="M48 156 C 58 98, 102 128, 128 66" stroke="currentColor" stroke-width="1.25" opacity="0.4"/>
+									<circle cx="92" cy="112" r="22" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 3" opacity="0.35"/>
+									<circle cx="128" cy="66" r="28" fill="var(--text-main)"/>
+								</svg>
+							</div>
+							<h3>01. The Dot</h3>
+							<div class="demo-card-meta">Position · Size · Color</div>
+							<p>Click rapidly anywhere to steer a dot along smooth momentum-preserving curves.</p>
+						</a>
+					</li>
+
+					<li>
+						<a class="demo-card" href="./02-shuffle.html">
+							<div class="demo-card-visual" aria-hidden="true">
+								<svg viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<rect x="20" y="72" width="38" height="76" fill="#d8cfc4" stroke="currentColor" stroke-opacity="0.18"/>
+									<rect x="71" y="72" width="38" height="76" fill="#b8c4bb" stroke="currentColor" stroke-opacity="0.18"/>
+									<rect x="122" y="72" width="38" height="76" fill="var(--text-main)"/>
+									<path d="M39 60 C 66 36, 114 36, 141 60" stroke="currentColor" stroke-width="1.25" opacity="0.5"/>
+									<path d="M141 160 C 114 184, 66 184, 39 160" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 3" opacity="0.45"/>
+								</svg>
+							</div>
+							<h3>02. Shuffle</h3>
+							<div class="demo-card-meta">Multi-element · Flex order</div>
+							<p>Interrupt six reordering items mid-flight with stacked deltas and color crossfades.</p>
+						</a>
+					</li>
+
+					<li>
+						<a class="demo-card" href="./03-entry-animations.html">
+							<div class="demo-card-visual" aria-hidden="true">
+								<svg viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<rect x="20" y="66" width="44" height="84" fill="#d8cfc4" stroke="currentColor" stroke-opacity="0.18"/>
+									<rect x="76" y="66" width="44" height="84" fill="#b8c4bb" stroke="currentColor" stroke-opacity="0.18"/>
+									<rect x="132" y="92" width="28" height="84" fill="var(--text-main)" opacity="0.88"/>
+									<path d="M146 82 L 146 58 M 140 64 L 146 58 L 152 64" stroke="currentColor" stroke-width="1.25" opacity="0.55"/>
+								</svg>
+							</div>
+							<h3>03. Entry Animations</h3>
+							<div class="demo-card-meta">:only-child · Entry + layout</div>
+							<p>Add items repeatedly while layout shifts stack seamlessly onto entering boxes.</p>
+						</a>
+					</li>
+
+					<li>
+						<a class="demo-card" href="./04-exit-animations.html">
+							<div class="demo-card-visual" aria-hidden="true">
+								<svg viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<rect x="20" y="66" width="54" height="84" fill="#c9b8b3" stroke="currentColor" stroke-opacity="0.18"/>
+									<rect x="84" y="66" width="54" height="84" fill="#b8c2cc" stroke="currentColor" stroke-opacity="0.18"/>
+									<rect x="142" y="96" width="22" height="80" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 3" opacity="0.45"/>
+									<path d="M153 184 L 153 200 M 147 194 L 153 200 L 159 194" stroke="currentColor" stroke-width="1.25" opacity="0.45"/>
+								</svg>
+							</div>
+							<h3>04. Exit Animations</h3>
+							<div class="demo-card-meta">Exit ghosts · Growing boxes</div>
+							<p>Remove boxes rapidly so siblings expand smoothly while exits keep fading out.</p>
+						</a>
+					</li>
+				</ol>
+			</nav>
+		</section>
+
+		<section class="explainer" aria-labelledby="how-it-works-heading">
+			<h2 id="how-it-works-heading" class="section-heading">How the Core Technique Works</h2>
+
+			<div class="explainer-grid">
+				<article class="explainer-card">
+					<span class="step-number">01</span>
+					<h3>Accumulate, Don’t Replace</h3>
+					<p>
+						Replacing an interrupted animation with a new FLIP animation from the mid-flight point resets velocity to zero, creating sharp corners and jarring stops. Instead, <code>startRetargetableViewTransition()</code> keeps prior animations running and stacks a new relative delta from the previous discrete layout rect to the new one—preserving velocity along smooth curves.
+					</p>
+				</article>
+
+				<article class="explainer-card">
+					<span class="step-number">02</span>
+					<h3>Split <code>transform: translate()</code> + <code>scale()</code></h3>
+					<p>
+						CSS rejects negative <code>width</code>/<code>height</code> values, breaking accumulating size deltas whenever an element grows (like a resizing dot or siblings expanding on exit). Splitting pure <code>transform: translate()</code> onto <code>::view-transition-group()</code> and pure <code>transform: scale()</code> onto <code>::view-transition-image-pair()</code> with <code>composite: 'add'</code> keeps translations additive and scales multiplicative—while avoiding WebKit’s compositor bug on additive individual <code>translate</code> animations.
+					</p>
+				</article>
+
+				<article class="explainer-card">
+					<span class="step-number">03</span>
+					<h3>Upfront Engine Split: <code>getBoxQuads()</code> vs. Fallback</h3>
+					<p>
+						Instead of scattering feature-check branches throughout the animation loop, <code>startRetargetableViewTransition()</code> dispatches upfront: when <code>CSSPseudoElement.prototype.getBoxQuads</code> is available (Chrome Canary), it reads live mid-flight geometry directly off <code>::view-transition-image-pair()</code> with zero fake group nodes. Otherwise, it drives hidden <code>.fake-vt-group</code> mirrors and clones their active animations using negative <code>delay</code> offsets so both Chromium (<code>crbug.com/480074843</code>) and Safari Core Animation stay synced from frame 0.
+					</p>
+				</article>
+
+				<article class="explainer-card">
+					<span class="step-number">04</span>
+					<h3>Entry, Exit &amp; Non-Geometric Snapshots</h3>
+					<p>
+						Entry and exit geometric transforms run on <code>::view-transition-group()</code> and <code>::view-transition-image-pair()</code> with a persistent <code>transform-origin</code> so subsequent layout deltas stack seamlessly on top, while <code>::view-transition-new/old(:only-child)</code> handles only opacity. Mid-flight exiting elements are briefly re-attached before the next snapshot so they keep fading out instead of disappearing on skip, and a lightweight hidden mirror tracks non-geometric snapshot properties like <code>background-color</code> and <code>opacity</code>.
+					</p>
+				</article>
+			</div>
+
+			<div class="code-callout">
+				<h3>Toolkit Entry Point — <code>view-transitions-toolkit/retargetable</code></h3>
+				<pre><code>import { startRetargetableViewTransition } from "view-transitions-toolkit/retargetable";
+
+startRetargetableViewTransition({
+  elements: [{ element: $box, propsToMonitor: ["background-color"], entryExitAnimations }],
+  animation: { duration: 250, easing: "cubic-bezier(0.3333, 0.6667, 0.6667, 1)", timeScale: 1 },
+  update: mutateTheDOM,
+});</code></pre>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="site-footer-grid">
+			<div>
+				<p class="site-footer-brand">Retargetable View Transitions</p>
+				<p>Interruptible, velocity-preserving View Transitions built with accumulating Web Animations and <code>CSSPseudoElement.getBoxQuads()</code>.</p>
+			</div>
+
+			<div>
+				<p class="site-footer-heading">Demos</p>
+				<div class="site-footer-links">
+					<a href="./01-the-dot.html">01. The Dot</a>
+					<a href="./02-shuffle.html">02. Shuffle</a>
+					<a href="./03-entry-animations.html">03. Entry Animations</a>
+					<a href="./04-exit-animations.html">04. Exit Animations</a>
+				</div>
+			</div>
+
+			<div>
+				<p class="site-footer-heading">Architecture</p>
+				<div class="site-footer-links">
+					<a href="#how-it-works-heading">Accumulate Engine</a>
+					<a href="#how-it-works-heading">getBoxQuads() Split</a>
+				</div>
+			</div>
+
+			<div>
+				<p class="site-footer-heading">Controls</p>
+				<p>Toggle retargeting, ¼× slow motion, or debug bounds in any demo—your selections persist across all pages.</p>
+			</div>
+		</div>
+
+		<div class="site-footer-bottom">
+			Retargetable View Transitions · Built by <a href="https://bram.us" target="_blank" rel="noopener noreferrer">Bramus</a>
+		</div>
+	</footer>
+</body>
+</html>
