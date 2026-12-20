@@ -67,10 +67,12 @@
                 </button>
             </div>
         </div>
-        <div class="shell-explanation">
+        <div class="shell-intro">
             <h2>Retargetable View Transitions</h2>
             <p>Start interruptible, velocity-preserving View Transitions using accumulating Web Animations across four interactive demos: The Dot, Shuffle, Entry Animations, and Exit Animations.</p>
-            <hr>
+        </div>
+        <div class="shell-explanation">
+            <hr class="desktop-only">
             <h3>The Code</h3>
             <p>Standard View Transitions snap when interrupted because calling <code>document.startViewTransition()</code> skips the active transition to its end state before capturing the next snapshot.</p>
             <p><code>start<wbr>Retargetable<wbr>View<wbr>Transition</code> preserves motion momentum by stacking relative deltas with <code>composite: "add"</code>—driving pure <code>transform: translate()</code> on <code>::view-transition-group()</code> and pure <code>transform: scale()</code> on <code>::view-transition-image-pair()</code>. It uses <code>CSSPseudoElement.prototype.getBoxQuads</code> when available and falls back to hidden mirror elements automatically.</p>

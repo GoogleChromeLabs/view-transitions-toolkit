@@ -62,10 +62,12 @@
                 </button>
             </div>
         </div>
-        <div class="shell-explanation">
+        <div class="shell-intro">
             <h2>Playback Control</h2>
             <p>Control the playback of a View Transition. Use utilities to pause, resume, or scrub all animations linked to a View Transition simultaneously.</p>
-            <hr>
+        </div>
+        <div class="shell-explanation">
+            <hr class="desktop-only">
             <h3>The Code</h3>
             <p>The demo binds click and input events to the <code>pause</code>, <code>resume</code>, and <code>scrub</code> functions:</p>
             <pre><code>document.getElementById("pause").addEventListener("click", () => {

@@ -62,10 +62,12 @@
                 </button>
             </div>
         </div>
-        <div class="shell-explanation">
+        <div class="shell-intro">
             <h2>Animations: Optimize</h2>
             <p>Optimize <code>::view-transition-group</code> animations using performant <code>transform</code>-based animations instead of <code>width</code> and <code>height</code> changes.</p>
-            <hr>
+        </div>
+        <div class="shell-explanation">
+            <hr class="desktop-only">
             <h3>The Code</h3>
             <p>When you click the page, the demo triggers a View Transition and optimizes the "box-optimized" group. This optimized animation is a transform-based animation that animates the <code>scale</code> property instead of <code>width</code> and <code>height</code>. The "box-normal" group animation is not optimized.</p>
             <pre><code>document.body.addEventListener("click", async (e) => {

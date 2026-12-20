@@ -62,10 +62,12 @@
                 </button>
             </div>
         </div>
-        <div class="shell-explanation">
+        <div class="shell-intro">
             <h2>Scroll-Driven View Transition</h2>
             <p>When scrolling the page, the header card will toggle between the large and small state. This is achieved by starting a View Transition that is immediately paused and then scrubbed based on the scroll position.</p>
-            <hr>
+        </div>
+        <div class="shell-explanation">
+            <hr class="desktop-only">
             <h3>The Code</h3>
             <p>Between two scroll positions a View Transition is started and, once started, immediately paused and scrubbed based on the scroll position.</p>
             <pre><code>const startViewTransition = async () => {
